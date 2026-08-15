@@ -5,7 +5,27 @@ variable "files" {
 }
 
 resource "local_file" "foo" {
-  count    = var.files
-  content  = "# Some content for file ${count.index}"
-  filename = "file${count.index}.txt"
+  for_each = toset(["0", "2", "3", "4"])
+
+  content  = "# Some content for file ${each.key}"
+  filename = "file${each.key}.txt"
+}
+moved {
+  from = local_file.foo[0]
+  to   = local_file.foo["0"]
+}
+
+moved {
+  from = local_file.foo[2]
+  to   = local_file.foo["2"]
+}
+
+moved {
+  from = local_file.foo[3]
+  to   = local_file.foo["3"]
+}
+
+moved {
+  from = local_file.foo[4]
+  to   = local_file.foo["4"]
 }

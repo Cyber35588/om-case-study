@@ -1,0 +1,29 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+
+metadata:
+  name: example-nodejs-template
+  title: Example Node.js Template
+  description: Example template with custom action
+
+spec:
+  owner: user:guest
+  type: service
+
+  parameters:
+    - title: Template Input
+      required:
+        - name
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Unique name of the component
+
+  steps:
+    - id: create-file
+      name: Create File
+      action: my:custom:action
+      input:
+        fileName: custom-output.txt
+        content: Hello from my custom Backstage action!
