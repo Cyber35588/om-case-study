@@ -31,4 +31,6 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-answers
+answersscripting/security-results.json
+
+scripting/security-results.json
